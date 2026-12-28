@@ -1,13 +1,36 @@
-# Sample Hardhat Project
+# Myron Will smart contracts
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
+Smart contracts for a crypto will. An owner deposits funds and names beneficiaries. If the owner stops checking in for a set period, the funds can be shared between those beneficiaries.
 
-Try running some of the following tasks:
+## What it does
 
-```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat ignition deploy ./ignition/modules/Lock.ts
+- Create more than one will per wallet
+- Name several beneficiaries, with shares that must add up to 100%
+- Check in to reset the inactivity timer
+- Deposit, withdraw, activate or deactivate a will
+- Send each beneficiary their share, minus a 1.1% fee, once the inactivity period has passed
+
+## Built with
+
+Solidity, Hardhat and TypeScript
+
+## Run it
+
+Create a file called `.env` with your own values for:
+
 ```
+PRIVATE_KEY=
+```
+
+Then run:
+
+```bash
+npm install
+npx hardhat compile
+```
+
+## Note
+
+`contracts/myronwill23.sol` is the latest version. The other numbered files are earlier versions. In this version an admin starts the transfer after the inactivity period.
+
+The contracts were deployed to test networks, including Monad testnet. They have not been audited, so do not use them with real money.
